@@ -8,6 +8,9 @@
               action="instance_request_action_all" sequence="20"
               groups="bsw_instance_request.group_instance_manager"/>
 
+    <menuitem id="menu_instances" name="Instances" parent="menu_instance_root"
+              action="instance_instance_action" sequence="30"/>
+
     <menuitem id="menu_config" name="Configuration" parent="menu_instance_root" sequence="90"
               groups="bsw_instance_request.group_instance_manager"/>
     <menuitem id="menu_versions" name="Odoo versions" parent="menu_config"

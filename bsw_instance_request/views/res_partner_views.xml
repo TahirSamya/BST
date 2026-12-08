@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_instances" model="ir.ui.view">
+        <field name="name">res.partner.form.instances</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="%(bsw_instance_request.instance_instance_action)d" type="action"
+                        class="oe_stat_button" icon="fa-server"
+                        groups="bsw_instance_request.group_instance_user"
+                        context="{'search_default_partner_id': id, 'search_default_filter_active': 0}">
+                    <field name="instance_count" widget="statinfo" string="Instances"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

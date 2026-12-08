@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="instance_instance_view_list" model="ir.ui.view">
+        <field name="name">instance.instance.list</field>
+        <field name="model">instance.instance</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'expired'"
+                  decoration-warning="state == 'active' and date_end and days_left &lt; 7"
+                  decoration-muted="state == 'deleted'">
+                <field name="url" widget="url"/>
+                <field name="partner_id"/>
+                <field name="environment" widget="badge"/>
+                <field name="version_id"/>
+                <field name="edition"/>
+                <field name="responsible_id" widget="many2one_avatar_user"/>
+                <field name="date_end"/>
+                <field name="days_left"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="instance_instance_view_form" model="ir.ui.view">
+        <field name="name">instance.instance.form</field>
+        <field name="model">instance.instance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_deleted" string="Mark as deleted" type="object"
+                            groups="bsw_instance_request.group_instance_manager"
+                            invisible="state == 'deleted'"
+                            confirm="Are you sure? The real instance must be deleted on the server."/>
+                    <button name="action_request_copy" string="Request a copy" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,expired,deleted"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Expired" bg_color="text-bg-danger"
+                            invisible="state != 'expired'"/>
+                    <div class="oe_title">
+                        <h1><field name="url" widget="url"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identification">
+                            <field name="name"/>
+                            <field name="subdomain"/>
+                            <field name="partner_id"/>
+                            <field name="responsible_id"/>
+                            <field name="environment"/>
+                            <field name="version_id"/>
+                            <field name="edition"/>
+                            <field name="request_id"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="days_left"/>
+                            <field name="extension_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Technical notes"
+                              groups="bsw_instance_request.group_instance_manager">
+                            <field name="technical_note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="instance_instance_view_search" model="ir.ui.view">
+        <field name="name">instance.instance.search</field>
+        <field name="model">instance.instance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="url"/>
+                <field name="partner_id"/>
+                <filter name="filter_active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="filter_expiring" string="Expiring soon"
+                        domain="[('state', '=', 'active'), ('date_end', '!=', False),
+                                 ('date_end', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_expired" string="Expired" domain="[('state', '=', 'expired')]"/>
+                <filter name="filter_internal" string="Internal" domain="[('partner_id', '=', False)]"/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_version" string="Version" context="{'group_by': 'version_id'}"/>
+                    <filter name="group_env" string="Environment" context="{'group_by': 'environment'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="instance_instance_action" model="ir.actions.act_window">
+        <field name="name">Instances</field>
+        <field name="res_model">instance.instance</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+    </record>
+</odoo>

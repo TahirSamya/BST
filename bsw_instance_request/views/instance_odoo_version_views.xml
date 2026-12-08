@@ -11,6 +11,17 @@
         </field>
     </record>
 
+    <record id="instance_odoo_version_view_search" model="ir.ui.view">
+        <field name="name">instance.odoo.version.search</field>
+        <field name="model">instance.odoo.version</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
     <record id="instance_odoo_version_action" model="ir.actions.act_window">
         <field name="name">Odoo versions</field>
         <field name="res_model">instance.odoo.version</field>

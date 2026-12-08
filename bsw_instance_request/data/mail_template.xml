@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_instance_ready" model="mail.template">
+        <field name="name">Instance Request: Your instance is ready</field>
+        <field name="model_id" ref="model_instance_request"/>
+        <field name="subject">Your instance is ready: {{ object.reference }}</field>
+        <field name="email_to">{{ object.requester_id.email }}</field>
+        <field name="body_html" type="html">
+<p>Hello <t t-out="object.requester_id.name"/>,</p>
+<p>Your instance is ready: <a t-att-href="object.url"><t t-out="object.url"/></a></p>
+<p>An invitation e-mail will be sent to <t t-out="object.admin_email"/> to set the password.</p>
+        </field>
+    </record>
+</odoo>

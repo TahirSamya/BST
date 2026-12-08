@@ -1,0 +1,4 @@
+odoo.conf
+odoo.conf.bak
+__pycache__/
+*.pyc

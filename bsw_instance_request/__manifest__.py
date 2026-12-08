@@ -14,8 +14,11 @@
         'security/ir.access.csv',
         'data/sequence.xml',
         'data/version_data.xml',
+        'data/mail_template.xml',
         'views/instance_odoo_version_views.xml',
         'views/instance_request_views.xml',
+        'views/instance_instance_views.xml',
+        'views/res_partner_views.xml',
         'views/menus.xml',
     ],
 }
