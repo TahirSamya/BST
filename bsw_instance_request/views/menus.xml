@@ -1,0 +1,15 @@
+<odoo>
+    <menuitem id="menu_instance_root" name="Instances" sequence="50"
+              groups="bsw_instance_request.group_instance_user"/>
+
+    <menuitem id="menu_my_requests" name="My requests" parent="menu_instance_root"
+              action="instance_request_action_mine" sequence="10"/>
+    <menuitem id="menu_all_requests" name="All requests" parent="menu_instance_root"
+              action="instance_request_action_all" sequence="20"
+              groups="bsw_instance_request.group_instance_manager"/>
+
+    <menuitem id="menu_config" name="Configuration" parent="menu_instance_root" sequence="90"
+              groups="bsw_instance_request.group_instance_manager"/>
+    <menuitem id="menu_versions" name="Odoo versions" parent="menu_config"
+              action="instance_odoo_version_action" sequence="10"/>
+</odoo>

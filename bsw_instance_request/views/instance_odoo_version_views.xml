@@ -1,0 +1,19 @@
+<odoo>
+    <record id="instance_odoo_version_view_list" model="ir.ui.view">
+        <field name="name">instance.odoo.version.list</field>
+        <field name="model">instance.odoo.version</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="instance_odoo_version_action" model="ir.actions.act_window">
+        <field name="name">Odoo versions</field>
+        <field name="res_model">instance.odoo.version</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

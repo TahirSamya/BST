@@ -1,0 +1,8 @@
+<odoo noupdate="1">
+    <record id="seq_instance_request" model="ir.sequence">
+        <field name="name">Instance Request</field>
+        <field name="code">instance.request</field>
+        <field name="prefix">IR/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

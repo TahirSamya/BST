@@ -1,0 +1,141 @@
+<odoo>
+    <record id="instance_request_view_list" model="ir.ui.view">
+        <field name="name">instance.request.list</field>
+        <field name="model">instance.request</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'submitted'"
+                  decoration-success="state == 'done'"
+                  decoration-muted="state in ('refused', 'cancelled')">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="environment" widget="badge"/>
+                <field name="version_id"/>
+                <field name="subdomain"/>
+                <field name="requester_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="instance_request_view_form" model="ir.ui.view">
+        <field name="name">instance.request.form</field>
+        <field name="model">instance.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" string="Submit" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" groups="bsw_instance_request.group_instance_manager" string="Approve" type="object"
+                            class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_refuse" groups="bsw_instance_request.group_instance_manager" string="Refuse" type="object"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_deliver" groups="bsw_instance_request.group_instance_manager" string="Deliver" type="object"
+                            class="btn-primary" invisible="state != 'approved'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state not in ('draft', 'submitted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,done"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Production" bg_color="text-bg-danger"
+                            invisible="environment != 'production'"/>
+                    <div class="oe_title">
+                        <h1><field name="reference"/></h1>
+                    </div>
+                    <group>
+                        <group string="Need">
+                            <field name="name"/>
+                            <field name="requester_id"/>
+                            <field name="partner_id"/>
+                            <field name="environment"/>
+                            <field name="date_needed"/>
+                            <field name="purpose"/>
+                            <field name="refuse_reason"
+                                   invisible="state not in ('submitted', 'refused')"/>
+                        </group>
+                        <group string="Technical">
+                            <field name="version_id" options="{'no_create': True}"/>
+                            <field name="edition"/>
+                            <field name="subdomain"/>
+                            <field name="url" widget="url"/>
+                            <field name="with_demo"/>
+                            <field name="module_list"/>
+                            <field name="admin_email"/>
+                            <!-- RG-UI-01 : durée masquée en production -->
+                            <field name="duration_days"
+                                invisible="environment == 'production'"
+                                required="environment != 'production'"/>
+                        </group>
+                    </group>
+                    <group invisible="state != 'done'">
+                        <field name="instance_id"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="instance_request_view_kanban" model="ir.ui.view">
+        <field name="name">instance.request.kanban</field>
+        <field name="model">instance.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="false">
+                <templates>
+                    <t t-name="card">
+                        <field name="reference" class="fw-bold"/>
+                        <field name="name"/>
+                        <field name="partner_id"/>
+                        <div class="d-flex justify-content-between mt-2">
+                            <div>
+                                <field name="environment" widget="badge"/>
+                                <field name="version_id"/>
+                            </div>
+                            <field name="requester_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="instance_request_view_search" model="ir.ui.view">
+        <field name="name">instance.request.search</field>
+        <field name="model">instance.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="subdomain"/>
+                <filter name="my_requests" string="My requests"
+                        domain="[('requester_id', '=', uid)]"/>
+                <filter name="to_approve" string="To approve"
+                        domain="[('state', '=', 'submitted')]"/>
+                <filter name="production" string="Production"
+                        domain="[('environment', '=', 'production')]"/>
+                <group>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_env" string="Environment"
+                            context="{'group_by': 'environment'}"/>
+                    <filter name="group_partner" string="Customer"
+                            context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="instance_request_action_mine" model="ir.actions.act_window">
+        <field name="name">My requests</field>
+        <field name="res_model">instance.request</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('requester_id', '=', uid)]</field>
+    </record>
+
+    <record id="instance_request_action_all" model="ir.actions.act_window">
+        <field name="name">All requests</field>
+        <field name="res_model">instance.request</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

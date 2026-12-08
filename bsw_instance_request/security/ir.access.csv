@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_request_user,Request: own,instance.request,bsw_instance_request.group_instance_user,cru,"[('requester_id', '=', user.id)]"
+access_request_manager,Request: all,instance.request,bsw_instance_request.group_instance_manager,crud,
+access_instance_user,Instance: read,instance.instance,bsw_instance_request.group_instance_user,r,
+access_instance_manager,Instance: all,instance.instance,bsw_instance_request.group_instance_manager,crud,
+access_version_user,Version: read,instance.odoo.version,bsw_instance_request.group_instance_user,r,
+access_version_manager,Version: all,instance.odoo.version,bsw_instance_request.group_instance_manager,crud,
