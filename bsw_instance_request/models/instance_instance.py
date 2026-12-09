@@ -8,7 +8,8 @@ class InstanceInstance(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'partner_id, name'
 
-    name = fields.Char(string='Database name', required=True, copy=False, tracking=True) 
+    reference = fields.Char(string='Reference', readonly=True, copy=False, default='New', index=True)
+    name = fields.Char(string='Database name', required=True, copy=False, tracking=True)
     subdomain = fields.Char(string='Subdomain', required=True) 
     url = fields.Char(string='URL')
     partner_id = fields.Many2one('res.partner', string='Customer')
@@ -36,6 +37,23 @@ class InstanceInstance(models.Model):
     #     for rec in self:
     #         rec.url = 'https://%s%s' % (rec.subdomain, suffix) if rec.subdomain else False
 
+
+    # --- reference automatique
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('reference', 'New') in ('New', False):
+                vals['reference'] = self.env['ir.sequence'].next_by_code('instance.instance') or 'New'
+        return super().create(vals_list)
+
+    @api.model
+    def _assign_missing_references(self):
+        # appelee par data/sequence.xml : donne une reference aux instances
+        # creees avant cette fonctionnalite (idempotent)
+        todo = self.with_context(active_test=False).sudo().search(
+            [('reference', 'in', ['New', False])], order='id')
+        for rec in todo:
+            rec.reference = self.env['ir.sequence'].sudo().next_by_code('instance.instance')
 
     @api.depends('url', 'name')
     def _compute_display_name(self):

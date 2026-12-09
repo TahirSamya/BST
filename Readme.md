@@ -45,7 +45,6 @@ Deux contrôles côté serveur :
 
 - Un demandeur ne peut modifier sa demande que tant qu'elle est en **Brouillon**.
 - Seul un responsable peut approuver, refuser ou livrer (sinon `AccessError`).
-
 La note technique d'une instance n'est visible que par les responsables.
 
 ## Cycle de vie d'une demande

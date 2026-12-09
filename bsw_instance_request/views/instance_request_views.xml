@@ -32,6 +32,8 @@
                             invisible="state != 'submitted'"/>
                     <button name="action_deliver" groups="bsw_instance_request.group_instance_manager" string="Deliver" type="object"
                             class="btn-primary" invisible="state != 'approved'"/>
+                    <button name="action_draft" string="Draft" type="object"
+                            invisible="state != 'submitted'"/>
                     <button name="action_cancel" string="Cancel" type="object"
                             invisible="state not in ('draft', 'submitted')"/>
                     <field name="state" widget="statusbar"
@@ -44,33 +46,47 @@
                         <h1><field name="reference"/></h1>
                     </div>
                     <group>
+                        <!-- lecture seule des que la demande n'est plus en Brouillon -->
                         <group string="Need">
-                            <field name="name"/>
-                            <field name="requester_id"/>
-                            <field name="partner_id"/>
-                            <field name="environment"/>
-                            <field name="date_needed"/>
-                            <field name="purpose"/>
-                            <field name="refuse_reason"
-                                   invisible="state not in ('submitted', 'refused')"/>
+                            <field name="name" readonly="state != 'draft'"/>
+                            <field name="requester_id" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="environment" readonly="state != 'draft'"/>
+                            <field name="date_needed" readonly="state != 'draft'"/>
+                            <field name="purpose" readonly="state != 'draft'"/>
                         </group>
                         <group string="Technical">
-                            <field name="version_id" options="{'no_create': True}"/>
-                            <field name="edition"/>
-                            <field name="subdomain"/>
+                            <field name="version_id" options="{'no_create': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="edition" readonly="state != 'draft'"/>
+                            <field name="subdomain" readonly="state != 'draft'"/>
                             <field name="url" widget="url"/>
-                            <field name="with_demo"/>
-                            <field name="module_list"/>
-                            <field name="admin_email"/>
+                            <field name="with_demo" readonly="state != 'draft'"/>
+                            <field name="module_list" readonly="state != 'draft'"/>
+                            <field name="admin_email" readonly="state != 'draft'"/>
                             <!-- RG-UI-01 : durée masquée en production -->
                             <field name="duration_days"
                                 invisible="environment == 'production'"
-                                required="environment != 'production'"/>
+                                required="environment != 'production'"
+                                readonly="state != 'draft'"/>
                         </group>
                     </group>
                     <group invisible="state != 'done'">
                         <field name="instance_id"/>
                     </group>
+                    <notebook>
+                        <page string="Refusal justification" name="refusal"
+                              invisible="state not in ('submitted', 'refused')">
+                            <!-- Responsable : saisit le motif tant que la demande est Soumise -->
+                            <field name="refuse_reason" nolabel="1"
+                                   groups="bsw_instance_request.group_instance_manager"
+                                   readonly="state != 'submitted'"
+                                   placeholder="Explain why this request is refused..."/>
+                            <!-- Demandeur : lecture seule -->
+                            <field name="refuse_reason" nolabel="1" readonly="1"
+                                   groups="!bsw_instance_request.group_instance_manager"/>
+                        </page>
+                    </notebook>
                 </sheet>
                 <chatter/>
             </form>

@@ -152,13 +152,33 @@ class InstanceRequest(models.Model):
                     )
                 )
 
-    @api.constrains("duration_days", "environment")
-    def _check_duration(self):
-        max_days = int(
+    def _get_max_duration(self):
+        return int(
             self.env["ir.config_parameter"]
             .sudo()
             .get_str("bsw_instance_request.max_duration", 30)
         )
+
+    @api.onchange("duration_days", "environment")
+    def _onchange_duration_days(self):
+        # avertissement immediat a la saisie (la contrainte reste le garde-fou)
+        max_days = self._get_max_duration()
+        if self.environment != "production" and self.duration_days > max_days:
+            return {
+                "warning": {
+                    "title": self.env._("Duration too long"),
+                    "message": self.env._(
+                        "The duration cannot exceed %s days. Please enter a "
+                        "value between 1 and %s.",
+                        max_days,
+                        max_days,
+                    ),
+                }
+            }
+
+    @api.constrains("duration_days", "environment")
+    def _check_duration(self):
+        max_days = self._get_max_duration()
         for rec in self:
             # RG-REQ-03 : duree obligatoire hors production et <= duree maximale
             if rec.environment != "production":
@@ -269,6 +289,14 @@ class InstanceRequest(models.Model):
             rec.state = "cancelled"
             rec.activity_ids.unlink()
 
+    def action_draft(self):
+        # retour en Brouillon depuis Soumise (le demandeur peut re-modifier)
+        self._check_state(["submitted"])
+        for rec in self:
+            rec = rec.sudo()
+            rec.state = "draft"
+            rec.activity_ids.unlink()  # retire les taches d'approbation
+
     def action_deliver(self):
         # RG-REQ-07
         self._check_manager()
@@ -283,6 +311,7 @@ class InstanceRequest(models.Model):
                 {
                     "name": rec.subdomain.replace("-", "_"),
                     "subdomain": rec.subdomain,
+                    "url": rec.url,
                     "partner_id": rec.partner_id.id,
                     "responsible_id": rec.requester_id.id,
                     "environment": rec.environment,

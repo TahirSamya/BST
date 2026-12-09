@@ -5,4 +5,13 @@
         <field name="prefix">IR/%(year)s/</field>
         <field name="padding">4</field>
     </record>
+
+    <record id="seq_instance_instance" model="ir.sequence">
+        <field name="name">Instance</field>
+        <field name="code">instance.instance</field>
+        <field name="prefix">INS/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+
+    <function model="instance.instance" name="_assign_missing_references"/>
 </odoo>
