@@ -10,7 +10,7 @@ class InstanceInstance(models.Model):
 
     name = fields.Char(string='Database name', required=True, copy=False, tracking=True) 
     subdomain = fields.Char(string='Subdomain', required=True) 
-    url = fields.Char(string='URL', compute='_compute_url', store=True)
+    url = fields.Char(string='URL')
     partner_id = fields.Many2one('res.partner', string='Customer')
     responsible_id = fields.Many2one('res.users', string='Responsible', default=lambda self: self.env.user, required=True, tracking=True)  
     environment = fields.Selection([('development', 'Development'), ('test', 'Test'), ('staging', 'Staging'), ('demo', 'Demo'), ('training', 'Training'), ('production', 'Production')], string='Environment / Environnement', required=True)
@@ -29,18 +29,13 @@ class InstanceInstance(models.Model):
 
     _name_uniq = models.Constraint('UNIQUE(name)', 'This database name already exists.')
 
-    @api.depends('subdomain')
-    def _compute_url(self):
-        suffix = self.env['ir.config_parameter'].sudo().get_param(
-            'bsw_instance_request.domain_suffix', '.blackswan.ma')
-        for rec in self:
-            rec.url = 'https://%s%s' % (rec.subdomain, suffix) if rec.subdomain else False
-
-    # @api.depends('url')                                     FAUX ------------------
-    # def _compute_display_name(self):
-    #     # Nom affiche : l'URL sans https://
+    # @api.depends('subdomain')
+    # def _compute_url(self):
+    #     suffix = self.env['ir.config_parameter'].sudo().get_param(
+    #         'bsw_instance_request.domain_suffix', '.blackswan.ma')
     #     for rec in self:
-    #         rec.display_name = (rec.url or rec.name or '').replace('https://', '')
+    #         rec.url = 'https://%s%s' % (rec.subdomain, suffix) if rec.subdomain else False
+
 
     @api.depends('url', 'name')
     def _compute_display_name(self):
