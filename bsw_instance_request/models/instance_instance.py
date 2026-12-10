@@ -1,11 +1,5 @@
-import logging
-
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
-
-_logger = logging.getLogger(__name__)
-
-EXPIRY_ACTIVITY = 'bsw_instance_request.mail_activity_instance_expiry'
 
 
 class InstanceInstance(models.Model):
@@ -17,16 +11,16 @@ class InstanceInstance(models.Model):
     reference = fields.Char(string='Reference', readonly=True, copy=False, default='New', index=True)
     name = fields.Char(string='Database name', required=True, copy=False, tracking=True)
     subdomain = fields.Char(string='Subdomain', required=True) 
-    url = fields.Char(string='URL', compute='_compute_url', store=True)
-    partner_id = fields.Many2one('res.partner', string='Customer', domain=[('is_company', '=', True)])
+    url = fields.Char(string='URL')
+    partner_id = fields.Many2one('res.partner', string='Customer')
     responsible_id = fields.Many2one('res.users', string='Responsible', default=lambda self: self.env.user, required=True, tracking=True)  
-    environment = fields.Selection([('development', 'Development'), ('test', 'Test'), ('staging', 'Staging'), ('demo', 'Demo'), ('training', 'Training'), ('production', 'Production')], string='Environment', required=True)
+    environment = fields.Selection([('development', 'Development'), ('test', 'Test'), ('staging', 'Staging'), ('demo', 'Demo'), ('training', 'Training'), ('production', 'Production')], string='Environment / Environnement', required=True)
     version_id = fields.Many2one('instance.odoo.version', string='Version', required=True)  
     edition = fields.Selection([('community', 'Community'), ('enterprise', 'Enterprise')], string='Edition', required=True)  
     request_id = fields.Many2one('instance.request', string='Request', readonly=True, copy=False) 
     date_start = fields.Date(string='Delivered on', default=fields.Date.today, required=True, tracking=True) 
     date_end = fields.Date(string='Expires on', tracking=True)  
-    days_left = fields.Integer(string='Days left', compute='_compute_days_left')  
+    days_left = fields.Integer(string='Days left ', compute='_compute_days_left')  
     state = fields.Selection([('active', 'Active'), ('expired', 'Expired'), ('deleted', 'Deleted')], string='Status', default='active', required=True, tracking=True)
     extension_count = fields.Integer(string='Extensions', default=0, tracking=True)
     technical_note = fields.Html(string='Technical notes', groups='bsw_instance_request.group_instance_manager')
@@ -34,15 +28,15 @@ class InstanceInstance(models.Model):
     active = fields.Boolean(string='Active', default=True) 
 
 
-    # unique parmi les instances non supprimees (RG-INS-02 : le nom est reutilisable)
-    _name_active_uniq = models.UniqueIndex("(name) WHERE state != 'deleted'", 'This database name already exists.')
+    _name_uniq = models.Constraint('UNIQUE(name)', 'This database name already exists.')
 
-    @api.depends('subdomain')
-    def _compute_url(self):
-        suffix = self.env['ir.config_parameter'].sudo().get_str(
-            'bsw_instance_request.domain_suffix', '.blackswan.ma')
-        for rec in self:
-            rec.url = 'https://%s%s' % (rec.subdomain, suffix) if rec.subdomain else False
+    # @api.depends('subdomain')
+    # def _compute_url(self):
+    #     suffix = self.env['ir.config_parameter'].sudo().get_param(
+    #         'bsw_instance_request.domain_suffix', '.blackswan.ma')
+    #     for rec in self:
+    #         rec.url = 'https://%s%s' % (rec.subdomain, suffix) if rec.subdomain else False
+
 
     # --- reference automatique
     @api.model_create_multi
@@ -87,58 +81,9 @@ class InstanceInstance(models.Model):
         # (l'instance reelle est supprimee a la main sur le serveur)
         if not self.env.user.has_group('bsw_instance_request.group_instance_manager'):
             raise AccessError(self.env._("Only a Manager can do this."))
-        for rec in self.filtered(lambda r: r.state != 'deleted'):
-            rec.activity_unlink([EXPIRY_ACTIVITY])
+        for rec in self:
             rec.write({'state': 'deleted', 'active': False})
             rec.message_post(body=self.env._("Instance marked as deleted."))
-
-    def action_extend(self):
-        # RG-SEC-03 / RG-WIZ-01 : ouvre l'assistant de prolongation
-        self.ensure_one()
-        if not self.env.user.has_group('bsw_instance_request.group_instance_manager'):
-            raise AccessError(self.env._("Only a Manager can do this."))
-        return {
-            'type': 'ir.actions.act_window',
-            'name': self.env._("Extend instance"),
-            'res_model': 'instance.extend.wizard',
-            'view_mode': 'form',
-            'target': 'new',
-            'context': {'active_id': self.id, 'active_model': self._name},
-        }
-
-    # ------------------------------------------------------------ automatisation
-    @api.model
-    def _cron_check_expiry(self):
-        # RG-AUTO-01 : rappel avant expiration puis passage a l'etat Expiree
-        days = self.env['ir.config_parameter'].sudo().get_int(
-            'bsw_instance_request.reminder_days', 7) or 7
-        today = fields.Date.context_today(self)
-        instances = self.search([
-            ('state', '=', 'active'),
-            ('date_end', '!=', False),
-            ('date_end', '<=', fields.Date.add(today, days=days)),
-        ])
-        for rec in instances:
-            try:
-                # une erreur sur une instance ne bloque pas les autres
-                with self.env.cr.savepoint():
-                    rec._process_expiry(today)
-            except Exception:
-                _logger.exception("Expiry processing failed for instance %s", rec.id)
-
-    def _process_expiry(self, today):
-        self.ensure_one()
-        if self.date_end < today:
-            self.state = 'expired'
-            self.message_post(body=self.env._("The instance has expired."))
-        elif not self.reminder_sent:
-            self.activity_schedule(
-                EXPIRY_ACTIVITY,
-                date_deadline=self.date_end,
-                user_id=self.responsible_id.id,
-                summary=self.env._("Extend or delete instance"),
-            )
-            self.reminder_sent = True
 
     def action_request_copy(self):
         # RG-INS-03 : nouvelle demande pre-remplie, sous-domaine vide
