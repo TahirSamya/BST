@@ -6,12 +6,16 @@ from odoo.exceptions import AccessError, ValidationError
 MANAGER_GROUP = "bsw_instance_request.group_instance_manager"
 SUBDOMAIN_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$")  # 3 a 40 car.
 RESERVED_SUBDOMAINS = {"www", "mail", "admin", "odoo", "api"}
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+APPROVAL_ACTIVITY = "bsw_instance_request.mail_activity_approve_request"
+# champs pilotes uniquement par le workflow
+WORKFLOW_FIELDS = {"state", "approver_id", "instance_id", "reference"}
 
 
 def normalize_subdomain(value):
-    # RG-REQ-01 : minuscules + espaces remplaces par des tirets
-    value = (value or "").strip().lower()
-    return value.replace(" ", "-")
+    # RG-REQ-01 : minuscules, espaces de debut et de fin retires.
+    # Un espace au milieu est refuse par la contrainte de format (recette T01).
+    return (value or "").strip().lower()
 
 
 class InstanceRequest(models.Model):
@@ -19,6 +23,7 @@ class InstanceRequest(models.Model):
     _description = "Instance Request"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "id desc"
+    _rec_name = "reference"  # nom affiche : la reference (spec 5.2)
 
     reference = fields.Char(
         string="Reference", readonly=True, copy=False, default="New"
@@ -30,10 +35,11 @@ class InstanceRequest(models.Model):
         default=lambda self: self.env.user,
         required=True,
     )
-    partner_id = fields.Many2one("res.partner", string="Customer")
+    partner_id = fields.Many2one("res.partner", string="Customer", domain=[("is_company", "=", True)])
     environment = fields.Selection(
         [
             ("development", "Development"),
+            ("test", "Test"),
             ("staging", "Staging"),
             ("demo", "Demo"),
             ("training", "Training"),
@@ -125,14 +131,15 @@ class InstanceRequest(models.Model):
             if rec.subdomain in RESERVED_SUBDOMAINS:
                 raise ValidationError(self.env._("This subdomain is reserved."))
             # RG-REQ-02 : unicite (demande non refusee/annulee)
-            other = self.search(
+            others = self.sudo().search(
                 [
                     ("subdomain", "=", rec.subdomain),
                     ("id", "!=", rec.id),
                     ("state", "not in", ["refused", "cancelled"]),
-                ],
-                limit=1,
+                ]
             )
+            # RG-INS-02 : le sous-domaine d'une instance supprimee redevient libre
+            other = others.filtered(lambda o: o.instance_id.state != "deleted")[:1]
             if other:
                 raise ValidationError(
                     self.env._(
@@ -153,11 +160,11 @@ class InstanceRequest(models.Model):
                 )
 
     def _get_max_duration(self):
-        return int(
+        return (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_str("bsw_instance_request.max_duration", 30)
-        )
+            .get_int("bsw_instance_request.max_duration", 30)
+        ) or 30
 
     @api.onchange("duration_days", "environment")
     def _onchange_duration_days(self):
@@ -189,6 +196,17 @@ class InstanceRequest(models.Model):
                         self.env._("The duration cannot exceed %s days.", max_days)
                     )
 
+    @api.constrains("admin_email")
+    def _check_admin_email(self):
+        for rec in self:
+            if not EMAIL_RE.match((rec.admin_email or "").strip()):
+                raise ValidationError(
+                    self.env._("Invalid administrator e-mail address.")
+                )
+
+    def _is_restricted_user(self):
+        return not self.env.su and not self.env.user.has_group(MANAGER_GROUP)
+
     # --- ORM
     @api.model_create_multi
     def create(self, vals_list):
@@ -199,11 +217,21 @@ class InstanceRequest(models.Model):
                 vals["reference"] = self.env["ir.sequence"].next_by_code(
                     "instance.request"
                 )
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        # RG-SEC-03 : un demandeur ne peut pas creer une demande deja avancee
+        if self._is_restricted_user() and any(
+            rec.state != "draft" or rec.approver_id or rec.instance_id
+            for rec in records
+        ):
+            raise AccessError(self.env._("A new request must be in Draft."))
+        return records
 
     def write(self, vals):
         # RG-SEC-02 : un demandeur ne modifie sa demande qu'en Brouillon (cote serveur)
-        if not self.env.su and not self.env.user.has_group(MANAGER_GROUP):
+        if self._is_restricted_user():
+            # RG-SEC-03 : l'etat ne change que par les boutons du workflow
+            if WORKFLOW_FIELDS & set(vals):
+                raise AccessError(self.env._("Only a Manager can do this."))
             for rec in self:
                 if rec.state != "draft":
                     raise AccessError(
@@ -238,17 +266,18 @@ class InstanceRequest(models.Model):
 
     def action_submit(self):
         # RG-REQ-04
+        self.check_access("write")
         self._check_state(["draft"])
         # on cherche les Responsables une seule fois (hors boucle)
         users = self.env["res.users"].sudo().search([("share", "=", False)])
         managers = users.filtered(lambda u: u.has_group(MANAGER_GROUP))
         for rec in self:
-            if rec.date_needed and rec.date_needed < fields.Date.today():
+            if rec.date_needed and rec.date_needed < fields.Date.context_today(rec):
                 raise ValidationError(self.env._("'Needed by' cannot be in the past."))
             rec.sudo().state = "submitted"
             for manager in managers:
                 rec.sudo().activity_schedule(
-                    "mail.mail_activity_data_todo",
+                    APPROVAL_ACTIVITY,
                     user_id=manager.id,
                     summary=self.env._("Approve instance request"),
                 )
@@ -260,7 +289,7 @@ class InstanceRequest(models.Model):
         for rec in self:
             rec = rec.sudo()
             rec.write({"state": "approved", "approver_id": self.env.user.id})
-            rec.activity_ids.action_feedback()  # marque l'activite comme faite
+            rec.activity_feedback([APPROVAL_ACTIVITY])  # marque l'activite comme faite
             rec.message_post(
                 body=self.env._("Your request has been approved."),
                 partner_ids=rec.requester_id.partner_id.ids,
@@ -275,7 +304,7 @@ class InstanceRequest(models.Model):
                 raise ValidationError(self.env._("Please fill in the refusal reason."))
             rec = rec.sudo()
             rec.state = "refused"
-            rec.activity_ids.unlink()
+            rec.activity_unlink([APPROVAL_ACTIVITY])
             rec.message_post(
                 body=self.env._("Request refused: %s", rec.refuse_reason),
                 partner_ids=rec.requester_id.partner_id.ids,
@@ -283,19 +312,21 @@ class InstanceRequest(models.Model):
 
     def action_cancel(self):
         # RG-REQ-08
+        self.check_access("write")
         self._check_state(["draft", "submitted"])
         for rec in self:
             rec = rec.sudo()
             rec.state = "cancelled"
-            rec.activity_ids.unlink()
+            rec.activity_unlink([APPROVAL_ACTIVITY])
 
     def action_draft(self):
         # retour en Brouillon depuis Soumise (le demandeur peut re-modifier)
+        self.check_access("write")
         self._check_state(["submitted"])
         for rec in self:
             rec = rec.sudo()
             rec.state = "draft"
-            rec.activity_ids.unlink()  # retire les taches d'approbation
+            rec.activity_unlink([APPROVAL_ACTIVITY])  # retire les taches d'approbation
 
     def action_deliver(self):
         # RG-REQ-07
@@ -306,7 +337,7 @@ class InstanceRequest(models.Model):
             rec = rec.sudo()
             date_end = False  # production : pas d'expiration
             if rec.environment != "production":
-                date_end = fields.Date.add(fields.Date.today(), days=rec.duration_days)
+                date_end = fields.Date.add(fields.Date.context_today(rec), days=rec.duration_days)
             instance = self.env["instance.instance"].create(
                 {
                     "name": rec.subdomain.replace("-", "_"),

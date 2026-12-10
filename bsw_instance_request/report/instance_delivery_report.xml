@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_instance_delivery" model="ir.actions.report">
+        <field name="name">Delivery sheet</field>
+        <field name="model">instance.instance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">bsw_instance_request.report_instance_delivery</field>
+        <field name="print_report_name">'Delivery sheet - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_instance_instance"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_instance_delivery_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>Delivery sheet</h2>
+                <table class="table table-sm mt-4">
+                    <tr><th>Customer</th><td><span t-if="o.partner_id" t-field="o.partner_id.name"/><span t-else="">Internal</span></td></tr>
+                    <tr><th>URL</th><td><a t-att-href="o.url"><span t-field="o.url"/></a></td></tr>
+                    <tr><th>Environment</th><td><span t-field="o.environment"/></td></tr>
+                    <tr><th>Version</th><td><span t-field="o.version_id.name"/></td></tr>
+                    <tr><th>Edition</th><td><span t-field="o.edition"/></td></tr>
+                    <tr><th>Delivered on</th><td><span t-field="o.date_start"/></td></tr>
+                    <tr><th>Expires on</th><td><span t-if="o.date_end" t-field="o.date_end"/><span t-else="">No expiry</span></td></tr>
+                    <tr><th>Requested modules</th><td><span t-if="o.request_id.module_list" t-field="o.request_id.module_list"/><span t-else="">None</span></td></tr>
+                </table>
+                <p class="mt-4">You have received an e-mail invitation to set your password.</p>
+                <p>Support:
+                    <span t-field="o.env.company.name"/>
+                    <t t-if="o.env.company.email"> - <span t-field="o.env.company.email"/></t>
+                    <t t-if="o.env.company.phone"> - <span t-field="o.env.company.phone"/></t>
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_instance_delivery">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="bsw_instance_request.report_instance_delivery_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

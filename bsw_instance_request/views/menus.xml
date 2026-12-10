@@ -16,4 +16,7 @@
               groups="bsw_instance_request.group_instance_manager"/>
     <menuitem id="menu_versions" name="Odoo versions" parent="menu_config"
               action="instance_odoo_version_action" sequence="10"/>
+    <!-- Odoo reserve l'enregistrement des Parametres aux administrateurs -->
+    <menuitem id="menu_settings" name="Settings" parent="menu_config"
+              action="instance_settings_action" sequence="20" groups="base.group_system"/>
 </odoo>

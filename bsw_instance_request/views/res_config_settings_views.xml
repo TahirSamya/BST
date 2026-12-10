@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.instances</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Instances" name="bsw_instance_request"
+                     groups="bsw_instance_request.group_instance_manager">
+                    <block title="Instances">
+                        <setting string="Domain suffix" help="Added after the subdomain to build the URL">
+                            <field name="instance_domain_suffix"/>
+                        </setting>
+                        <setting string="Maximum duration (days)" help="Limit for non production instances">
+                            <field name="instance_max_duration"/>
+                        </setting>
+                        <setting string="Reminder before expiry (days)" help="When to remind the responsible">
+                            <field name="instance_reminder_days"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="instance_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'bsw_instance_request'}</field>
+    </record>
+</odoo>

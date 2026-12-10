@@ -1,0 +1,1039 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bsw_instance_request
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 14:42+0000\n"
+"PO-Revision-Date: 2026-12-10 14:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: bsw_instance_request
+#: model:ir.actions.report,print_report_name:bsw_instance_request.action_report_instance_delivery
+msgid "'Delivery sheet - %s' % object.name"
+msgstr "'Fiche de livraison - %s' % object.name"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "'Needed by' cannot be in the past."
+msgstr "La date « Souhaitée pour le » ne peut pas être passée."
+
+#. module: bsw_instance_request
+#: model:mail.template,body_html:bsw_instance_request.mail_template_instance_ready
+msgid ""
+"<p>Hello <t t-out=\"object.requester_id.name\"></t>,</p>\n"
+"<p>Your instance is ready: <a t-att-href=\"object.url\"><t t-out=\"object.url\"></t></a></p>\n"
+"<p>An invitation e-mail will be sent to <t t-out=\"object.admin_email\"></t> to set the password.</p>\n"
+"        "
+msgstr ""
+"<p>Bonjour <t t-out=\"object.requester_id.name\"></t>,</p>\n"
+"<p>Votre instance est prête : <a t-att-href=\"object.url\"><t t-out=\"object.url\"></t></a></p>\n"
+"<p>Un e-mail d’invitation sera envoyé à <t t-out=\"object.admin_email\"></t> pour définir le mot de passe.</p>\n"
+"        "
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/wizard/instance_extend_wizard.py:0
+msgid "A deleted instance cannot be extended."
+msgstr "Une instance supprimée ne peut pas être prolongée."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "A new request must be in Draft."
+msgstr "Une nouvelle demande doit être à l’état Brouillon."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "A submitted request cannot be deleted."
+msgstr "Une demande soumise ne peut pas être supprimée."
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__message_needaction
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__message_needaction
+msgid "Action Needed"
+msgstr "Action requise"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__active
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_odoo_version__active
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__state__active
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_search
+msgid "Active"
+msgstr "Active"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_ids
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_exception_decoration
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Mise en évidence d’activité exceptionnelle"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_plans_ids
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Plans d’activité"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_state
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_state
+msgid "Activity State"
+msgstr "État de l’activité"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_type_icon
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône du type d’activité"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.res_config_settings_view_form
+msgid "Added after the subdomain to build the URL"
+msgstr "Ajouté après le sous-domaine pour construire l’URL"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__admin_email
+msgid "Administrator e-mail"
+msgstr "E-mail de l’administrateur"
+
+#. module: bsw_instance_request
+#: model:ir.actions.act_window,name:bsw_instance_request.instance_request_action_all
+#: model:ir.ui.menu,name:bsw_instance_request.menu_all_requests
+msgid "All requests"
+msgstr "Toutes les demandes"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Approve"
+msgstr "Approuver"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+#: model:mail.activity.type,name:bsw_instance_request.mail_activity_approve_request
+msgid "Approve instance request"
+msgstr "Approuver la demande d’instance"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__state__approved
+msgid "Approved"
+msgstr "Approuvée"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__approver_id
+msgid "Approved by"
+msgstr "Approuvé par"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_odoo_version_view_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_form
+msgid "Are you sure? The real instance must be deleted on the server."
+msgstr ""
+"Confirmez-vous ? L’instance réelle doit être supprimée sur le serveur."
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__message_attachment_count
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_extend_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__state__cancelled
+msgid "Cancelled"
+msgstr "Annulée"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__edition__community
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__edition__community
+msgid "Community"
+msgstr "Community"
+
+#. module: bsw_instance_request
+#: model:ir.model,name:bsw_instance_request.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: bsw_instance_request
+#: model:ir.ui.menu,name:bsw_instance_request.menu_config
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_extend_wizard_view_form
+msgid "Confirm"
+msgstr "Confirmer"
+
+#. module: bsw_instance_request
+#: model:ir.model,name:bsw_instance_request.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__create_uid
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__create_uid
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_odoo_version__create_uid
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__create_date
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__create_date
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_odoo_version__create_date
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__current_date_end
+msgid "Current expiry date"
+msgstr "Date d’expiration actuelle"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__partner_id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__partner_id
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_search
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_search
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Customer"
+msgstr "Client"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__name
+msgid "Database name"
+msgstr "Nom de la base"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_form
+msgid "Dates"
+msgstr "Dates"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__days_left
+msgid "Days left"
+msgstr "Jours restants"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__state__deleted
+msgid "Deleted"
+msgstr "Supprimée"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Deliver"
+msgstr "Livrer"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__date_start
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Delivered on"
+msgstr "Livrée le"
+
+#. module: bsw_instance_request
+#: model:ir.actions.report,name:bsw_instance_request.action_report_instance_delivery
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Delivery sheet"
+msgstr "Fiche de livraison"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__environment__demo
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__environment__demo
+msgid "Demo"
+msgstr "Démonstration"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__with_demo
+msgid "Demo data"
+msgstr "Données de démonstration"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__environment__development
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__environment__development
+msgid "Development"
+msgstr "Développement"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__display_name
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__display_name
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_odoo_version__display_name
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__display_name
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_config_settings__instance_domain_suffix
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.res_config_settings_view_form
+msgid "Domain suffix"
+msgstr "Suffixe de domaine"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__state__done
+msgid "Done"
+msgstr "Livrée"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__state__draft
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__duration_days
+msgid "Duration (days)"
+msgstr "Durée (jours)"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "Duration too long"
+msgstr "Durée trop longue"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__edition
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__edition
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Edition"
+msgstr "Édition"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__edition__enterprise
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__edition__enterprise
+msgid "Enterprise"
+msgstr "Enterprise"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__environment
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__environment
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_search
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_search
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Environment"
+msgstr "Environnement"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__state__expired
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_form
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_search
+msgid "Expired"
+msgstr "Expirée"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__date_end
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Expires on"
+msgstr "Expire le"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_search
+msgid "Expiring soon"
+msgstr "Expire bientôt"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Explain why this request is refused..."
+msgstr "Expliquez pourquoi cette demande est refusée..."
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_form
+msgid "Extend"
+msgstr "Prolonger"
+
+#. module: bsw_instance_request
+#: model:ir.model,name:bsw_instance_request.model_instance_extend_wizard
+msgid "Extend Instance"
+msgstr "Prolonger l’instance"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_instance.py:0
+msgid "Extend instance"
+msgstr "Prolonger l’instance"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_instance.py:0
+#: model:mail.activity.type,name:bsw_instance_request.mail_activity_instance_expiry
+msgid "Extend or delete instance"
+msgstr "Prolonger ou supprimer l’instance"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/wizard/instance_extend_wizard.py:0
+msgid "Extended until %(date)s. Reason: %(reason)s"
+msgstr "Prolongée jusqu’au %(date)s. Motif : %(reason)s"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__extension_days
+msgid "Extension (days)"
+msgstr "Prolongation (jours)"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__extension_count
+msgid "Extensions"
+msgstr "Prolongations"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__message_follower_ids
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__message_partner_ids
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (partenaires)"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_odoo_version__name
+msgid "Format: 16.0, 17.0, 18.0 ..."
+msgstr "Format : 16.0, 17.0, 18.0 ..."
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__has_message
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__has_message
+msgid "Has Message"
+msgstr "Contient un message"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_odoo_version__id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_config_settings__id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_exception_icon
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_instance__activity_exception_icon
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône signalant une activité exceptionnelle."
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_form
+msgid "Identification"
+msgstr "Identification"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_instance__message_needaction
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_instance__message_has_error
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_request__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur d’envoi."
+
+#. module: bsw_instance_request
+#: model:ir.model,name:bsw_instance_request.model_instance_instance
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__instance_id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__instance_id
+msgid "Instance"
+msgstr "Instance"
+
+#. module: bsw_instance_request
+#: model:ir.model,name:bsw_instance_request.model_instance_request
+msgid "Instance Request"
+msgstr "Demande d’instance"
+
+#. module: bsw_instance_request
+#: model:mail.template,name:bsw_instance_request.mail_template_instance_ready
+msgid "Instance Request: Your instance is ready"
+msgstr "Demande d’instance : votre instance est prête"
+
+#. module: bsw_instance_request
+#: model:ir.module.module,shortdesc:base.module_bsw_instance_request
+msgid "Instance Requests"
+msgstr "Demandes d’instances"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_partner__instance_count
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_users__instance_count
+msgid "Instance count"
+msgstr "Nombre d’instances"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_instance.py:0
+msgid "Instance marked as deleted."
+msgstr "Instance marquée comme supprimée."
+
+#. module: bsw_instance_request
+#: model:ir.actions.act_window,name:bsw_instance_request.instance_instance_action
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_partner__instance_ids
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_users__instance_ids
+#: model:ir.module.category,name:bsw_instance_request.module_category_instances
+#: model:ir.ui.menu,name:bsw_instance_request.menu_instance_root
+#: model:ir.ui.menu,name:bsw_instance_request.menu_instances
+#: model:res.groups.privilege,name:bsw_instance_request.privilege_instances
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.res_partner_view_form_instances
+msgid "Instances"
+msgstr "Instances"
+
+#. module: bsw_instance_request
+#: model:ir.actions.server,name:bsw_instance_request.ir_cron_instance_expiry_ir_actions_server
+msgid "Instances: expiry"
+msgstr "Instances : expiration"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_search
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Internal"
+msgstr "Interne"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "Invalid administrator e-mail address."
+msgstr "Adresse e-mail de l’administrateur invalide."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid ""
+"Invalid subdomain: 3 to 40 characters, lowercase letters, digits and "
+"hyphens, not starting or ending with a hyphen."
+msgstr ""
+"Sous-domaine invalide : 3 à 40 caractères, lettres minuscules, chiffres et "
+"tirets, sans tiret au début ni à la fin."
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__message_is_follower
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__message_is_follower
+msgid "Is Follower"
+msgstr "Est abonné"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__write_uid
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__write_uid
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_odoo_version__write_uid
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__write_date
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__write_date
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_odoo_version__write_date
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.res_config_settings_view_form
+msgid "Limit for non production instances"
+msgstr "Limite pour les instances hors production"
+
+#. module: bsw_instance_request
+#: model:res.groups,name:bsw_instance_request.group_instance_manager
+msgid "Manager"
+msgstr "Responsable"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_form
+msgid "Mark as deleted"
+msgstr "Marquer comme supprimée"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_instance__activity_type_icon
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_request__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Icône Material Symbols, par exemple checklist"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_config_settings__instance_max_duration
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.res_config_settings_view_form
+msgid "Maximum duration (days)"
+msgstr "Durée maximale (jours)"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__message_has_error
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d’envoi du message"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__message_ids
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__module_list
+msgid "Modules to install"
+msgstr "Modules à installer"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__my_activity_date_deadline
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Échéance de mon activité"
+
+#. module: bsw_instance_request
+#: model:ir.actions.act_window,name:bsw_instance_request.instance_request_action_mine
+#: model:ir.ui.menu,name:bsw_instance_request.menu_my_requests
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_search
+msgid "My requests"
+msgstr "Mes demandes"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Need"
+msgstr "Besoin"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__date_needed
+msgid "Needed by"
+msgstr "Souhaitée pour le"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__new_date_end
+msgid "New expiry date"
+msgstr "Nouvelle date d’expiration"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_date_deadline
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Échéance de la prochaine activité"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_summary
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de la prochaine activité"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_type_id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type de la prochaine activité"
+
+#. module: bsw_instance_request
+#: model:res.groups.privilege,placeholder:bsw_instance_request.privilege_instances
+msgid "No"
+msgstr "Non"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "No expiry"
+msgstr "Aucune expiration"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "None"
+msgstr "Aucun"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__message_needaction_counter
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d’actions"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__message_has_error_counter
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d’erreurs"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_instance__message_needaction_counter
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_instance__message_has_error_counter
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec erreur d’envoi"
+
+#. module: bsw_instance_request
+#: model:ir.model,name:bsw_instance_request.model_instance_odoo_version
+msgid "Odoo Version"
+msgstr "Version d’Odoo"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__version_id
+msgid "Odoo version"
+msgstr "Version d’Odoo"
+
+#. module: bsw_instance_request
+#: model:ir.actions.act_window,name:bsw_instance_request.instance_odoo_version_action
+#: model:ir.ui.menu,name:bsw_instance_request.menu_versions
+msgid "Odoo versions"
+msgstr "Versions d’Odoo"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_instance.py:0
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+#: code:addons/bsw_instance_request/wizard/instance_extend_wizard.py:0
+msgid "Only a Manager can do this."
+msgstr "Seul un responsable peut effectuer cette action."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "Please fill in the refusal reason."
+msgstr "Veuillez saisir le motif du refus."
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__environment__production
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__environment__production
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_search
+msgid "Production"
+msgstr "Production"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__purpose
+msgid "Purpose"
+msgstr "Justification"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_extend_wizard__reason
+msgid "Reason"
+msgstr "Motif"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__reference
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__reference
+msgid "Reference"
+msgstr "Référence"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Refusal justification"
+msgstr "Justification du refus"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__refuse_reason
+msgid "Refusal reason"
+msgstr "Motif du refus"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Refuse"
+msgstr "Refuser"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__state__refused
+msgid "Refused"
+msgstr "Refusée"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__reminder_sent
+msgid "Reminder Sent"
+msgstr "Rappel envoyé"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_res_config_settings__instance_reminder_days
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.res_config_settings_view_form
+msgid "Reminder before expiry (days)"
+msgstr "Rappel avant expiration (jours)"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__request_id
+msgid "Request"
+msgstr "Demande"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_form
+msgid "Request a copy"
+msgstr "Demander une copie"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "Request refused: %s"
+msgstr "Demande refusée : %s"
+
+#. module: bsw_instance_request
+#: model:ir.module.module,summary:base.module_bsw_instance_request
+msgid "Request, approve and track Odoo instances"
+msgstr "Demander, approuver et suivre les instances Odoo"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__requester_id
+msgid "Requested by"
+msgstr "Demandé par"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Requested modules"
+msgstr "Modules demandés"
+
+#. module: bsw_instance_request
+#: model:res.groups,name:bsw_instance_request.group_instance_user
+msgid "Requester"
+msgstr "Demandeur"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__responsible_id
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__activity_user_id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_odoo_version__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: bsw_instance_request
+#: model:ir.actions.act_window,name:bsw_instance_request.instance_settings_action
+#: model:ir.ui.menu,name:bsw_instance_request.menu_settings
+msgid "Settings"
+msgstr "Paramètres"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__environment__staging
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__environment__staging
+msgid "Staging"
+msgstr "Recette"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__state
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__state
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_search
+msgid "Status"
+msgstr "État"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_instance__activity_state
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"État basé sur les activités\n"
+"En retard : l’échéance est dépassée\n"
+"Aujourd’hui : l’activité est prévue aujourd’hui\n"
+"Planifiée : activités à venir."
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__subdomain
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__subdomain
+msgid "Subdomain"
+msgstr "Sous-domaine"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Submit"
+msgstr "Soumettre"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__state__submitted
+msgid "Submitted"
+msgstr "Soumise"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Support:"
+msgstr "Support :"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_form
+msgid "Technical"
+msgstr "Technique"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__technical_note
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_form
+msgid "Technical notes"
+msgstr "Notes techniques"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__environment__test
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__environment__test
+msgid "Test"
+msgstr "Test"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "The duration cannot exceed %s days."
+msgstr "La durée ne peut pas dépasser %s jours."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid ""
+"The duration cannot exceed %s days. Please enter a value between 1 and %s."
+msgstr ""
+"La durée ne peut pas dépasser %s jours. Saisissez une valeur entre 1 et %s."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "The duration is required."
+msgstr "La durée est obligatoire."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_instance.py:0
+msgid "The expiry date cannot be before the delivery date."
+msgstr "La date d’expiration ne peut pas précéder la date de livraison."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/wizard/instance_extend_wizard.py:0
+msgid "The extension must be between 1 and %s days."
+msgstr "La prolongation doit être comprise entre 1 et %s jours."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_instance.py:0
+msgid "The instance has expired."
+msgstr "L’instance a expiré."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_odoo_version.py:0
+msgid "The version must look like 16.0 (not 16)."
+msgstr "La version doit être au format 16.0 (et non 16)."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "This action is not allowed in this state."
+msgstr "Cette action n’est pas autorisée dans cet état."
+
+#. module: bsw_instance_request
+#: model:ir.model.constraint,message:bsw_instance_request.constraint_instance_instance_name_active_uniq
+msgid "This database name already exists."
+msgstr "Ce nom de base existe déjà."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "This subdomain is already used by instance %s."
+msgstr "Ce sous-domaine est déjà utilisé par l’instance %s."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "This subdomain is already used by request %s."
+msgstr "Ce sous-domaine est déjà utilisé par la demande %s."
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "This subdomain is reserved."
+msgstr "Ce sous-domaine est réservé."
+
+#. module: bsw_instance_request
+#: model:ir.model.constraint,message:bsw_instance_request.constraint_instance_odoo_version_name_uniq
+msgid "This version already exists."
+msgstr "Cette version existe déjà."
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__name
+msgid "Title"
+msgstr "Objet"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_request_view_search
+msgid "To approve"
+msgstr "À approuver"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_instance__environment__training
+#: model:ir.model.fields.selection,name:bsw_instance_request.selection__instance_request__environment__training
+msgid "Training"
+msgstr "Formation"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_instance__activity_exception_decoration
+#: model:ir.model.fields,help:bsw_instance_request.field_instance_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type de l’activité exceptionnelle sur l’enregistrement."
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__url
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_request__url
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "URL"
+msgstr "URL"
+
+#. module: bsw_instance_request
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_instance__version_id
+#: model:ir.model.fields,field_description:bsw_instance_request.field_instance_odoo_version__name
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.instance_instance_view_search
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "Version"
+msgstr "Version"
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.res_config_settings_view_form
+msgid "When to remind the responsible"
+msgstr "Quand envoyer le rappel au responsable"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "You can only modify a request in Draft."
+msgstr "Vous ne pouvez modifier une demande qu’à l’état Brouillon."
+
+#. module: bsw_instance_request
+#: model_terms:ir.ui.view,arch_db:bsw_instance_request.report_instance_delivery_document
+msgid "You have received an e-mail invitation to set your password."
+msgstr ""
+"Vous avez reçu une invitation par e-mail pour définir votre mot de passe."
+
+#. module: bsw_instance_request
+#: model:mail.template,subject:bsw_instance_request.mail_template_instance_ready
+msgid "Your instance is ready: {{ object.reference }}"
+msgstr "Votre instance est prête : {{ object.reference }}"
+
+#. module: bsw_instance_request
+#. odoo-python
+#: code:addons/bsw_instance_request/models/instance_request.py:0
+msgid "Your request has been approved."
+msgstr "Votre demande a été approuvée."

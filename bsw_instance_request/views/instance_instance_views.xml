@@ -15,7 +15,7 @@
                 <field name="edition"/>
                 <field name="responsible_id" widget="many2one_avatar_user"/>
                 <field name="date_end"/>
-                <field name="days_left"/>
+                <field name="days_left" invisible="not date_end"/>
                 <field name="state" widget="badge"/>
             </list>
         </field>
@@ -27,6 +27,9 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="action_extend" string="Extend" type="object" class="btn-primary"
+                            groups="bsw_instance_request.group_instance_manager"
+                            invisible="state == 'deleted' or not date_end"/>
                     <button name="action_mark_deleted" string="Mark as deleted" type="object"
                             groups="bsw_instance_request.group_instance_manager"
                             invisible="state == 'deleted'"
@@ -55,8 +58,8 @@
                         <group string="Dates">
                             <field name="date_start"/>
                             <field name="date_end"/>
-                            <field name="days_left"/>
-                            <field name="extension_count"/>
+                            <field name="days_left" invisible="not date_end"/>
+                            <field name="extension_count" readonly="1"/>
                         </group>
                     </group>
                     <notebook>
