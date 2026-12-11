@@ -4,9 +4,7 @@
         <field name="name">instance.instance.list</field>
         <field name="model">instance.instance</field>
         <field name="arch" type="xml">
-            <list decoration-danger="state == 'expired'"
-                  decoration-warning="state == 'active' and date_end and days_left &lt; 7"
-                  decoration-muted="state == 'deleted'">
+            <list decoration-danger="state == 'expired'" decoration-warning="state == 'active' and date_end and days_left &lt; 7" decoration-muted="state == 'deleted'">
                 <field name="reference"/>
                 <field name="url" widget="url"/>
                 <field name="partner_id"/>
@@ -27,22 +25,20 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_extend" string="Extend" type="object" class="btn-primary"
-                            groups="bsw_instance_request.group_instance_manager"
-                            invisible="state == 'deleted' or not date_end"/>
-                    <button name="action_mark_deleted" string="Mark as deleted" type="object"
-                            groups="bsw_instance_request.group_instance_manager"
-                            invisible="state == 'deleted'"
-                            confirm="Are you sure? The real instance must be deleted on the server."/>
+                    <!-- <button name="action_extend" string="Extend" type="object" class="btn-primary" groups="bsw_instance_request.group_instance_manager" invisible="state == 'deleted' or not date_end"/> -->
+                    <button name="action_mark_deleted" string="Mark as deleted" type="object" groups="bsw_instance_request.group_instance_manager" invisible="state == 'deleted'" confirm="Are you sure? The real instance must be deleted on the server."/>
                     <button name="action_request_copy" string="Request a copy" type="object"/>
                     <field name="state" widget="statusbar" statusbar_visible="active,expired,deleted"/>
                 </header>
                 <sheet>
-                    <widget name="web_ribbon" title="Expired" bg_color="text-bg-danger"
-                            invisible="state != 'expired'"/>
+                    <widget name="web_ribbon" title="Expired" bg_color="text-bg-danger" invisible="state != 'expired'"/>
                     <div class="oe_title">
-                        <h1><field name="reference"/></h1>
-                        <h3><field name="url" widget="url"/></h3>
+                        <h1>
+                            <field name="reference"/>
+                        </h1>
+                        <h3>
+                            <field name="url" widget="url"/>
+                        </h3>
                     </div>
                     <group>
                         <group string="Identification">
@@ -63,8 +59,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Technical notes"
-                              groups="bsw_instance_request.group_instance_manager">
+                        <page string="Technical notes" groups="bsw_instance_request.group_instance_manager">
                             <field name="technical_note"/>
                         </page>
                     </notebook>
@@ -84,8 +79,7 @@
                 <field name="url"/>
                 <field name="partner_id"/>
                 <filter name="filter_active" string="Active" domain="[('state', '=', 'active')]"/>
-                <filter name="filter_expiring" string="Expiring soon"
-                        domain="[('state', '=', 'active'), ('date_end', '!=', False),
+                <filter name="filter_expiring" string="Expiring soon" domain="[('state', '=', 'active'), ('date_end', '!=', False),
                                  ('date_end', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
                 <filter name="filter_expired" string="Expired" domain="[('state', '=', 'expired')]"/>
                 <filter name="filter_internal" string="Internal" domain="[('partner_id', '=', False)]"/>

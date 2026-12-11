@@ -3,9 +3,7 @@
         <field name="name">instance.request.list</field>
         <field name="model">instance.request</field>
         <field name="arch" type="xml">
-            <list decoration-info="state == 'submitted'"
-                  decoration-success="state == 'done'"
-                  decoration-muted="state in ('refused', 'cancelled')">
+            <list decoration-info="state == 'submitted'" decoration-success="state == 'done'" decoration-muted="state in ('refused', 'cancelled')">
                 <field name="reference"/>
                 <field name="name"/>
                 <field name="partner_id"/>
@@ -24,26 +22,20 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_submit" string="Submit" type="object"
-                            class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_approve" groups="bsw_instance_request.group_instance_manager" string="Approve" type="object"
-                            class="btn-primary" invisible="state != 'submitted'"/>
-                    <button name="action_refuse" groups="bsw_instance_request.group_instance_manager" string="Refuse" type="object"
-                            invisible="state != 'submitted'"/>
-                    <button name="action_deliver" groups="bsw_instance_request.group_instance_manager" string="Deliver" type="object"
-                            class="btn-primary" invisible="state != 'approved'"/>
-                    <button name="action_draft" string="Draft" type="object"
-                            invisible="state != 'submitted'"/>
-                    <button name="action_cancel" string="Cancel" type="object"
-                            invisible="state not in ('draft', 'submitted')"/>
-                    <field name="state" widget="statusbar"
-                           statusbar_visible="draft,submitted,approved,done"/>
+                    <button name="action_submit" string="Submit" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" groups="bsw_instance_request.group_instance_manager" string="Approve" type="object" class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_refuse" groups="bsw_instance_request.group_instance_manager" string="Refuse" type="object" invisible="state != 'submitted'"/>
+                    <button name="action_deliver" groups="bsw_instance_request.group_instance_manager" string="Deliver" type="object" class="btn-primary" invisible="state != 'approved'"/>
+                    <button name="action_draft" string="Draft" type="object" invisible="state != 'submitted'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state not in ('draft', 'submitted')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,done"/>
                 </header>
                 <sheet>
-                    <widget name="web_ribbon" title="Production" bg_color="text-bg-danger"
-                            invisible="environment != 'production'"/>
+                    <widget name="web_ribbon" title="Production" bg_color="text-bg-danger" invisible="environment != 'production'"/>
                     <div class="oe_title">
-                        <h1><field name="reference"/></h1>
+                        <h1>
+                            <field name="reference"/>
+                        </h1>
                     </div>
                     <group>
                         <!-- lecture seule des que la demande n'est plus en Brouillon -->
@@ -56,8 +48,7 @@
                             <field name="purpose" readonly="state != 'draft'"/>
                         </group>
                         <group string="Technical">
-                            <field name="version_id" options="{'no_create': True}"
-                                   readonly="state != 'draft'"/>
+                            <field name="version_id" options="{'no_create': True}" readonly="state != 'draft'"/>
                             <field name="edition" readonly="state != 'draft'"/>
                             <field name="subdomain" readonly="state != 'draft'"/>
                             <field name="url" widget="url"/>
@@ -65,26 +56,18 @@
                             <field name="module_list" readonly="state != 'draft'"/>
                             <field name="admin_email" readonly="state != 'draft'"/>
                             <!-- RG-UI-01 : durée masquée en production -->
-                            <field name="duration_days"
-                                invisible="environment == 'production'"
-                                required="environment != 'production'"
-                                readonly="state != 'draft'"/>
+                            <field name="duration_days" invisible="environment == 'production'" required="environment != 'production'" readonly="state != 'draft'"/>
                         </group>
                     </group>
                     <group invisible="state != 'done'">
                         <field name="instance_id"/>
                     </group>
                     <notebook>
-                        <page string="Refusal justification" name="refusal"
-                              invisible="state not in ('submitted', 'refused')">
+                        <page string="Refusal justification" name="refusal" invisible="state not in ('submitted', 'refused')">
                             <!-- Responsable : saisit le motif tant que la demande est Soumise -->
-                            <field name="refuse_reason" nolabel="1"
-                                   groups="bsw_instance_request.group_instance_manager"
-                                   readonly="state != 'submitted'"
-                                   placeholder="Explain why this request is refused..."/>
+                            <field name="refuse_reason" nolabel="1" groups="bsw_instance_request.group_instance_manager" readonly="state != 'submitted'" placeholder="Explain why this request is refused..."/>
                             <!-- Demandeur : lecture seule -->
-                            <field name="refuse_reason" nolabel="1" readonly="1"
-                                   groups="!bsw_instance_request.group_instance_manager"/>
+                            <field name="refuse_reason" nolabel="1" groups="!bsw_instance_request.group_instance_manager"/>
                         </page>
                     </notebook>
                 </sheet>
@@ -124,19 +107,13 @@
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="subdomain"/>
-                <filter name="my_requests" string="My requests"
-                        domain="[('requester_id', '=', uid)]"/>
-                <filter name="to_approve" string="To approve"
-                        domain="[('state', '=', 'submitted')]"/>
-                <filter name="production" string="Production"
-                        domain="[('environment', '=', 'production')]"/>
+                <filter name="my_requests" string="My requests" domain="[('requester_id', '=', uid)]"/>
+                <filter name="to_approve" string="To approve" domain="[('state', '=', 'submitted')]"/>
+                <filter name="production" string="Production" domain="[('environment', '=', 'production')]"/>
                 <group>
-                    <filter name="group_state" string="Status"
-                            context="{'group_by': 'state'}"/>
-                    <filter name="group_env" string="Environment"
-                            context="{'group_by': 'environment'}"/>
-                    <filter name="group_partner" string="Customer"
-                            context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_env" string="Environment" context="{'group_by': 'environment'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
                 </group>
             </search>
         </field>

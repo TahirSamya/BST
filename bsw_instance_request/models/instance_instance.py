@@ -27,16 +27,7 @@ class InstanceInstance(models.Model):
     reminder_sent = fields.Boolean(default=False, copy=False)
     active = fields.Boolean(string='Active', default=True) 
 
-
     _name_uniq = models.Constraint('UNIQUE(name)', 'This database name already exists.')
-
-    # @api.depends('subdomain')
-    # def _compute_url(self):
-    #     suffix = self.env['ir.config_parameter'].sudo().get_param(
-    #         'bsw_instance_request.domain_suffix', '.blackswan.ma')
-    #     for rec in self:
-    #         rec.url = 'https://%s%s' % (rec.subdomain, suffix) if rec.subdomain else False
-
 
     # --- reference automatique
     @api.model_create_multi

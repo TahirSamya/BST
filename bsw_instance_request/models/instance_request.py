@@ -1,10 +1,12 @@
-import re
+import re  # pour les expressions régulières
 
-from odoo import api, fields, models
-from odoo.exceptions import AccessError, ValidationError
+from odoo import api, fields, models  # pour l'orm
+from odoo.exceptions import AccessError, ValidationError  # les deux erreurs d’Odoo
 
 MANAGER_GROUP = "bsw_instance_request.group_instance_manager"
-SUBDOMAIN_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$")  # 3 a 40 car.
+SUBDOMAIN_RE = re.compile(
+    r"^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$"
+)  #  Les constantes évitent de répéter les identifiants XML et regroupent les règles
 RESERVED_SUBDOMAINS = {"www", "mail", "admin", "odoo", "api"}
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 APPROVAL_ACTIVITY = "bsw_instance_request.mail_activity_approve_request"
@@ -13,15 +15,19 @@ WORKFLOW_FIELDS = {"state", "approver_id", "instance_id", "reference"}
 
 
 def normalize_subdomain(value):
-    # RG-REQ-01 : minuscules, espaces de debut et de fin retires.
-    # Un espace au milieu est refuse par la contrainte de format (recette T01).
     return (value or "").strip().lower()
+    # value or ""    évite une erreur si la valeur est vide
+    # strip()        retire les espaces au début et à la fin
+    # lower()        met en minuscules
 
 
 class InstanceRequest(models.Model):
     _name = "instance.request"
     _description = "Instance Request"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+    ]  # _inherit  ajoute le chatter et les activités
     _order = "id desc"
     _rec_name = "reference"  # nom affiche : la reference (spec 5.2)
 
@@ -35,7 +41,9 @@ class InstanceRequest(models.Model):
         default=lambda self: self.env.user,
         required=True,
     )
-    partner_id = fields.Many2one("res.partner", string="Customer", domain=[("is_company", "=", True)])
+    partner_id = fields.Many2one(
+        "res.partner", string="Customer", domain=[("is_company", "=", True)]
+    )  # domaine  limite le client aux sociétés
     environment = fields.Selection(
         [
             ("development", "Development"),
@@ -66,8 +74,8 @@ class InstanceRequest(models.Model):
     with_demo = fields.Boolean(string="Demo data")
     admin_email = fields.Char(string="Administrator e-mail", required=True)
     duration_days = fields.Integer(string="Duration (days)")
-    date_needed = fields.Date(string="Needed by")
-    purpose = fields.Text(string="Purpose", required=True)
+    date_needed = fields.Date(string="Needed by")  # / Souhaitée pour la date ...
+    purpose = fields.Text(string="Purpose", required=True)  # justification
     state = fields.Selection(
         [
             ("draft", "Draft"),
@@ -88,34 +96,21 @@ class InstanceRequest(models.Model):
         "instance.instance", string="Instance", readonly=True, copy=False
     )
 
-    # # --- calculs
-    # @api.depends("subdomain")
-    # def _compute_url(self):
-    #     suffix = (
-    #         self.env["ir.config_parameter"]
-    #         .sudo()
-    #         .get_param("bsw_instance_request.domain_suffix", ".blackswan.ma")
-    #     )
-    #     for rec in self:
-    #         rec.url = (
-    #             "https://%s%s" % (rec.subdomain, suffix) if rec.subdomain else False
-    #         )
-
     # --- calculs
     @api.depends("subdomain")
     def _compute_url(self):
-        suffix = (
+        suffix = (  # est lu dans les paramètres avec sudo(), car un demandeur n’y a pas accès.
             self.env["ir.config_parameter"]
             .sudo()
             .get_str("bsw_instance_request.domain_suffix", ".blackswan.ma")
         )
 
-        for rec in self:
+        for rec in self:  # pouur que la boucle remplit url pour chaque enregistrement.
             rec.url = (
                 "https://%s%s" % (rec.subdomain, suffix) if rec.subdomain else False
             )
 
-    # --parti concernant les contraintes
+    # --parti concernant les contraintes --------------------------------------------------------------------
     @api.constrains("subdomain")
     def _check_subdomain(self):
         for rec in self:
@@ -159,7 +154,7 @@ class InstanceRequest(models.Model):
                     )
                 )
 
-    def _get_max_duration(self):
+    def _get_max_duration(self):  # Lit la durée maximale '30' ------------
         return (
             self.env["ir.config_parameter"]
             .sudo()
@@ -198,18 +193,21 @@ class InstanceRequest(models.Model):
 
     @api.constrains("admin_email")
     def _check_admin_email(self):
-        for rec in self:
-            if not EMAIL_RE.match((rec.admin_email or "").strip()):
+        for rec in self:  # --form  qlch@qlch.qlch
+            if not EMAIL_RE.match(
+                (rec.admin_email or "").strip()
+            ):  # ignore les espaces + aff des valeurs vide
                 raise ValidationError(
                     self.env._("Invalid administrator e-mail address.")
                 )
 
-    def _is_restricted_user(self):
+    def _is_restricted_user(self):  # karim -> true
         return not self.env.su and not self.env.user.has_group(MANAGER_GROUP)
+        # user conn now
 
     # --- ORM
     @api.model_create_multi
-    def create(self, vals_list):
+    def create(self, vals_list):  # kay-3ayyt mnin kat-save demande jdida
         for vals in vals_list:
             if vals.get("subdomain"):
                 vals["subdomain"] = normalize_subdomain(vals["subdomain"])  # RG-REQ-01
@@ -229,7 +227,6 @@ class InstanceRequest(models.Model):
     def write(self, vals):
         # RG-SEC-02 : un demandeur ne modifie sa demande qu'en Brouillon (cote serveur)
         if self._is_restricted_user():
-            # RG-SEC-03 : l'etat ne change que par les boutons du workflow
             if WORKFLOW_FIELDS & set(vals):
                 raise AccessError(self.env._("Only a Manager can do this."))
             for rec in self:
@@ -261,7 +258,7 @@ class InstanceRequest(models.Model):
 
     def _check_manager(self):
         # RG-SEC-03 : seulement un Responsable
-        if not self.env.user.has_group(MANAGER_GROUP):
+        if not self.env.user.has_group(MANAGER_GROUP):  #  wach f gr m?
             raise AccessError(self.env._("Only a Manager can do this."))
 
     def action_submit(self):
@@ -337,7 +334,9 @@ class InstanceRequest(models.Model):
             rec = rec.sudo()
             date_end = False  # production : pas d'expiration
             if rec.environment != "production":
-                date_end = fields.Date.add(fields.Date.context_today(rec), days=rec.duration_days)
+                date_end = fields.Date.add(
+                    fields.Date.context_today(rec), days=rec.duration_days
+                )
             instance = self.env["instance.instance"].create(
                 {
                     "name": rec.subdomain.replace("-", "_"),

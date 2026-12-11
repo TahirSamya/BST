@@ -8,11 +8,6 @@ Il permet de **demander, approuver, livrer et suivre les instances Odoo**
 (développement, test, recette, démonstration, formation, production) et de
 gérer l'expiration des instances temporaires.
 
-.. note::
-
-   Odoo ne crée pas l'instance lui-même : l'équipe technique la crée sur le
-   serveur, puis la livre dans Odoo. Aucun mot de passe n'est stocké.
-
 Fonctionnalités
 ===============
 
@@ -64,7 +59,7 @@ Utilisation
 
 #. Le demandeur ouvre *Instances > My requests*, crée une demande et clique sur
    **Submit**.
-#. Le Responsable reçoit une activité ; il clique sur **Approve**, ou saisit un
+#. Le Responsable "Manager" reçoit une activité ; il clique sur **Approve**, ou saisit un
    motif dans l'onglet *Refusal justification* puis clique sur **Refuse**.
 #. Le Responsable crée l'instance sur le serveur, puis clique sur **Deliver** :
    la fiche d'instance est créée et le demandeur reçoit l'URL par e-mail.
